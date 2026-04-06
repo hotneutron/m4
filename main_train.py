@@ -167,7 +167,11 @@ if __name__ == "__main__":
         )
         trainer.fit(model, datamodule=datamodule, ckpt_path=args.ckpt_path)
     else:
-        DEVICE = torch.device(training_config["gpu"][0])
+        gpu0 = training_config["gpu"][0]
+        if isinstance(gpu0, int):
+            DEVICE = torch.device(f"cuda:{gpu0}")
+        else:
+            DEVICE = torch.device(gpu0)
         dir_train = f"{dir_output}/{program_name}/version_{args.version_id}"
         print(f"load model: {dir_train}")
 

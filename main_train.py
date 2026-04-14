@@ -124,12 +124,20 @@ if __name__ == "__main__":
 
         callbacks = [checkpoint_callback, override_epoch_step_callback]
 
+        # Handle CPU vs GPU training
+        if training_config["gpu"] and len(training_config["gpu"]) > 0:
+            accelerator = "gpu"
+            devices = training_config["gpu"]
+        else:
+            accelerator = "cpu"
+            devices = 1
+
         trainer = Trainer(
             logger=[tb_logger],
             callbacks=callbacks,
             max_epochs=training_config["n_epochs"],
-            accelerator="gpu",
-            devices=training_config["gpu"],
+            accelerator=accelerator,
+            devices=devices,
             strategy=ddp_strategy if enable_dist else "auto",
             default_root_dir=dir_output,
             # log_every_n_steps=args.n_epochs_every_log,
@@ -205,12 +213,20 @@ if __name__ == "__main__":
 
         callbacks = [override_epoch_step_callback]
 
+        # Handle CPU vs GPU training
+        if training_config["gpu"] and len(training_config["gpu"]) > 0:
+            accelerator = "gpu"
+            devices = training_config["gpu"]
+        else:
+            accelerator = "cpu"
+            devices = 1
+
         trainer = Trainer(
             logger=[tb_logger],
             callbacks=callbacks,
             # max_epochs=training_config["n_epochs"],
-            accelerator="gpu",
-            devices=training_config["gpu"],
+            accelerator=accelerator,
+            devices=devices,
             # strategy=ddp_strategy if enable_dist else "auto",
             default_root_dir=dir_train,
             log_every_n_steps=1,

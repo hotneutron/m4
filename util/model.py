@@ -104,7 +104,7 @@ class FlowSimLstm(LightningModule):
         self.enable_log_norm = enable_log_norm
         self.loss_efficiency_size = 0.005
         self.loss_efficiency_queue = 0.005
-        self.n_links = 96
+        self.n_links = 256
         logging.info(
             f"enable_link_state={enable_link_state}, enable_remainsize={enable_remainsize}, enable_queuelen={enable_queuelen}"
         )
@@ -579,8 +579,6 @@ class FlowSimLstm(LightningModule):
             "optimizer": optimizer,
             "lr_scheduler": {
                 "scheduler": scheduler,
-                "monitor": (
-                    "val_loss_sync" if self.enable_dist else "val_loss"
-                ),  # Adjust according to the relevant metric
+                "monitor": "train_loss_epoch",
             },
         }

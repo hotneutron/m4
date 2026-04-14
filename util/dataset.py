@@ -593,7 +593,7 @@ class TopoFctSldnSegment(Dataset):
         self.enable_remainsize = enable_remainsize
         self.enable_queuelen = enable_queuelen
         self.enable_testbed = enable_testbed
-        self.n_links = 96
+        self.n_links = 256
         logging.info(
             f"call TopoFctSldnSegment. data_list={len(data_list)}, enable_positional_encoding={enable_positional_encoding}, flow_size_threshold={flow_size_threshold}"
         )
